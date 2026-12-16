@@ -12,7 +12,7 @@ A live meeting planner with two sides. Your side shows what the microphone hears
 
 In a meeting you have to listen, take notes and think about what to say next, all at the same time. Something always gets lost. You leave with half a page of notes, and nobody is sure who said yes to what.
 
-Anthropic has a feature called Claude Meetings that helps with this, but in December 2026 it is only for Team and Enterprise plans. I use Claude on my own, so I built a version for myself and put the code here for anyone who wants it.
+Anthropic has a feature called Claude Meetings, and I like the idea behind it. In December 2026 it is only for Team and Enterprise plans, so I have not tried it. I use Claude on my own, so I built a version for myself and put the code here for anyone who wants it.
 
 ## What it does
 
