@@ -33,7 +33,7 @@ async function finish() {
     steps: [
       { name: 'Planning the last part', run: planTheRest },
       { name: 'Looking things up on the web', run: lookUpTheRest },
-      { name: `Fact check by ${CONFIG.checkerName}`, run: check },
+      { name: 'Fact check', run: check },
       { name: 'Writing the report', run: write },
     ].map((step) => ({ ...step, state: 'wait', note: '' })),
     check: null,
@@ -101,8 +101,16 @@ function check() {
     for (const item of objects(data.checks)) applyVerdict(item);
     const summary = applyUpdate(data, { byChecker: true });
     const notes = Array.isArray(data.notes) ? data.notes : [];
+    // Claude may answer with another model than the one asked for, so the report names the one that really answered.
+    const asked = CONFIG.models.check.model;
+    const by = !model
+      ? 'the strongest model on your plan'
+      : !asked || model.startsWith(asked)
+        ? CONFIG.checkerName
+        : model;
     app.job.check = {
-      by: model ? CONFIG.checkerName : 'the strongest model on your plan',
+      by,
+      model,
       notes: notes
         .map((note) => str(note))
         .filter(Boolean)

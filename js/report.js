@@ -1,5 +1,5 @@
 /** Reads, shows and exports the meeting report. */
-import { CONFIG, MEETINGS } from './config.js';
+import { MEETINGS } from './config.js';
 import { platform } from './platform.js';
 import { app, findings } from './state.js';
 import { closeSheet, copyText, showSheet } from './ui.js';
@@ -173,7 +173,7 @@ export function toMarkdown() {
     ...report.sections.map((s) => part(s.title, s.rows.length ? tableText(s) : bullets(s.items))),
     part('What the web says', findings().map(findingText).join('\n')),
     part('Follow-up email', `${report.subject}\n\n${report.email}`),
-    report.check ? `Fact-checked once by ${CONFIG.checkerName}.` : '',
+    report.check ? `Fact-checked once by ${report.check.by}.` : '',
   ]
     .filter(Boolean)
     .join('\n\n');

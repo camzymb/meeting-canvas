@@ -33,13 +33,13 @@ There are two ways to run it.
 This uses your own Claude plan. I run it this way.
 
 1. Download this repository (the green **Code** button, then **Download ZIP**).
-2. Open a new chat in Claude, attach `index.html`, the `css` folder and the `js` folder, and send this message.
+2. Open a new chat in Claude, attach the ZIP file and send this message.
 
-   > Publish these files as one private artifact and keep the folders as they are. The page needs these capabilities: `db`, `user`, `dictation`, `downloads`, `desktop` and `sample` with `webSearch` turned on.
+   > Unzip this and publish index.html with its css and js folders as one private artifact. Keep the folders as they are. The page needs these capabilities: `db`, `user`, `dictation`, `downloads`, `desktop` and `sample` with `webSearch` turned on.
 
 3. Open the artifact in Chrome on your computer and press the microphone.
 
-I have only tested this on my own account, so some plans may not have every part.
+Mine runs inside Claude like this. I have only tried it on my own account, so please open an issue if a step does not work for you.
 
 ### On your own computer, with an API key
 
@@ -74,7 +74,7 @@ The names are for the version on your own computer. Inside Claude, the first two
 
 - **Nothing is sent to me.** There are no analytics and no accounts.
 - **Meetings** are saved in the private part of your Claude artifact, or in your own browser when you run it on your computer. You can download a backup.
-- **The sound** is not saved by this app. Inside Claude, Anthropic turns it into text. On your own computer, Chrome does that, and Chrome sends the sound to Google.
+- **The sound** is not saved by this app. Inside Claude, the speech is turned into text by Claude's own dictation. On your own computer the browser does it, and a browser can send the sound to an online service for that.
 - **The text** of the meeting goes to Claude. Web searches during the meeting only get the question, not the transcript. The final check reads the transcript and can search the web too.
 - **Your API key** stays in `.env` on your computer. The page never sees it.
 
